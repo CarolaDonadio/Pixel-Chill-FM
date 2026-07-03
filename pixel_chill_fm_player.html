@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Chill FM </title>
+    <!-- Fuentes Pixel Art de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS para posicionamiento y layouts responsivos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Estilos personalizados -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-2 md:p-6 flex flex-col justify-center items-center min-height-screen">
+
+    <div class="w-full max-w-6xl pixel-border bg-[var(--color-lavender)] flex flex-col my-auto relative" style="background-color: var(--color-lavender)">
+        
+        <!-- Barra superior del Sistema Operativo -->
+        <div class="bg-[var(--color-purple-dark)] text-white px-4 py-2 flex justify-between items-center text-[10px] md:text-xs" style="background-color: var(--color-purple-dark)">
+            <div class="flex items-center gap-2">
+                <span id="os-icon"><svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 0L6 4H2L5 6L4 10L8 7L12 10L11 6L14 4H12L8 0Z" fill="var(--color-pink-light)"/></svg></span>
+                <span class="tracking-wider hidden sm:inline">PIXEL CHILL OS - VER 1.1</span>
+                <button id="theme-toggle" class="ml-2 bg-transparent border-none cursor-pointer">
+                    <svg class="w-5 h-5" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 2C4 3 2 5 2 8C2 11.3137 4.68629 14 8 14C11 14 13 12 14 10C11 11 8 10 8 6C8 4 9 2 11 2C9 2 7 2 6 2Z" fill="white"/></svg>
+                </button>
+            </div>
+            <!-- Botones simulados de ventana -->
+            <div class="flex gap-2">
+                <button class="w-5 h-5 bg-[var(--color-purple-mid)] border-2 border-white text-black font-bold flex justify-center items-center text-[8px] cursor-not-allowed" style="background-color: var(--color-purple-mid)">_</button>
+                <button class="w-5 h-5 bg-[var(--color-purple-mid)] border-2 border-white text-black font-bold flex justify-center items-center text-[8px] cursor-not-allowed" style="background-color: var(--color-purple-mid)">■</button>
+                <button class="w-5 h-5 bg-[var(--color-pink-light)] border-2 border-white text-black font-bold flex justify-center items-center text-[8px] cursor-not-allowed" style="background-color: var(--color-pink-light)">X</button>
+            </div>
+        </div>
+
+        <!-- Barra de Dirección de Navegador de Mentira -->
+        <div class="bg-[var(--color-purple-mid)] border-b-4 border-[var(--color-purple-mid)] p-2 flex items-center gap-2 text-xs" style="background-color: var(--color-purple-mid); border-color: var(--color-purple-mid)">
+            <div class="flex gap-1 text-[10px] font-bold">
+                <button class="px-2 py-1 bg-white border-2 border-[var(--color-purple-mid)]" style="border-color: var(--color-purple-mid)">◀</button>
+                <button class="px-2 py-1 bg-white border-2 border-[var(--color-purple-mid)]" style="border-color: var(--color-purple-mid)">▶</button>
+                <button class="px-2 py-1 bg-white border-2 border-[var(--color-purple-mid)]" style="border-color: var(--color-purple-mid)">↻</button>
+            </div>
+            <div class="flex-grow bg-white border-2 border-[var(--color-purple-mid)] px-3 py-1 text-[10px] text-gray-500 flex justify-between items-center rounded min-w-0" style="border-color: var(--color-purple-mid)">
+                <span class="truncate">https://www.pixelchillfm.io/mi-musica-cozy</span>
+                <span class="hidden sm:inline flex-shrink-0 ml-2">Secure</span>
+            </div>
+            <div class="text-[9px] text-[var(--color-purple-mid)] hidden sm:block flex items-center gap-1" style="color: var(--color-purple-mid)">
+                <span>11:11 PM</span>
+                <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 0H12V2H14V8H12V6H2V12H10V10H12V14H2V0ZM4 2H10V4H4V2Z" fill="var(--color-purple-mid)"/></svg>
+            </div>
+        </div>
+
+        <!-- Contenedor Principal de la App (Tres Columnas) -->
+        <div class="p-3 md:p-6 flex flex-wrap gap-6 bg-[var(--color-lavender)]" style="background-color: var(--color-lavender)">
+
+            <div class="lg:hidden flex justify-around gap-1 mb-2 bg-[var(--color-purple-mid)] p-1 border-2 border-[var(--color-pink-light)] w-full" style="background-color: var(--color-purple-mid); border-color: var(--color-pink-light)">
+                <button onclick="switchTab('player')" id="tab-player" class="flex-1 py-2 text-[9px] text-center bg-white border-2 border-[var(--color-pink-light)] flex items-center justify-center gap-1" style="border-color: var(--color-pink-light)"><svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 0V10C6 11.1046 5.10457 12 4 12C2.89543 12 2 11.1046 2 10C2 8.89543 2.89543 8 4 8C4.41633 8 4.79834 8.11731 5.12132 8.30278L6 8.12V0Z" fill="var(--color-pink-light)"/></svg> PLAYER</button>
+                <button onclick="switchTab('lyrics')" id="tab-lyrics" class="flex-1 py-2 text-[9px] text-center bg-[var(--color-pink-light)] border-2 border-transparent flex items-center justify-center gap-1" style="background-color: var(--color-pink-light)"><svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 0V16H14V4L10 0H2ZM4 2H8V4H4V2ZM4 6H12V8H4V6ZM4 10H10V12H4V10Z" fill="var(--color-purple-dark)"/></svg> LETRA</button>
+                <button onclick="switchTab('playlist')" id="tab-playlist" class="flex-1 py-2 text-[9px] text-center bg-[var(--color-pink-light)] border-2 border-transparent flex items-center justify-center gap-1" style="background-color: var(--color-pink-light)"><svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 2H6V4H2V2ZM8 2H14V4H8V2ZM2 6H6V8H2V6ZM8 6H14V8H8V6ZM2 10H6V12H2V10ZM8 10H14V12H8V10Z" fill="var(--color-purple-dark)"/></svg> LISTA</button>
+            </div>
+
+            <!-- COLUMNA 1: Arte Pixel & Visualizador -->
+            <div id="panel-player-side" class="w-full lg:w-auto lg:flex-1 flex flex-col gap-4 min-w-[280px]">
+                <div class="bg-white pixel-border p-3 flex flex-col h-full min-h-[250px] justify-between relative">
+                    <div class="bg-[var(--color-purple-mid)] relative flex-grow overflow-hidden border-4 border-[var(--color-purple-mid)] min-h-[160px] flex flex-col justify-end" style="background-color: var(--color-purple-mid); border-color: var(--color-purple-mid)">
+                        
+                        <!-- Mini Paisaje Pixel de Fondo (Nocturno) -->
+                        <div class="night-scene absolute inset-0 bg-gradient-to-b from-[var(--color-purple-mid)] to-[var(--color-lavender)]">
+                            <!-- Luna Pixelada -->
+                            <div class="absolute top-4 right-6 w-10 h-10 bg-[#fff5d6] rounded-full opacity-90 border-2 border-transparent" style="box-shadow: 0 0 10px #fef08a;"></div>
+                            <!-- Nubes Pixel -->
+                            <div class="absolute top-10 left-4 w-12 h-3 bg-[var(--color-lavender)] opacity-50" style="background-color: var(--color-lavender)"></div>
+                            <div class="absolute top-16 left-12 w-16 h-4 bg-[var(--color-pink-light)] opacity-45" style="background-color: var(--color-pink-light)"></div>
+                            <!-- Estrellitas -->
+                            <span class="absolute top-6 left-8 text-white star text-[8px] opacity-80">★</span>
+                            <span class="absolute top-14 right-20 text-white star text-[6px] opacity-75">★</span>
+                        </div>
+
+                        <!-- Mini Paisaje Pixel de Fondo (Diurno) -->
+                        <div class="day-scene absolute inset-0 bg-gradient-to-b from-[var(--color-pink-light)] to-[var(--color-lavender)]">
+                            <!-- Sol Pixelado -->
+                            <div class="absolute top-4 left-6 w-10 h-10 bg-yellow-300 rounded-full" style="box-shadow: 0 0 10px #fef08a;"></div>
+                            <!-- Nubes Pixel Blancas con tono lavanda -->
+                            <div class="absolute top-12 right-4 w-12 h-3 bg-white opacity-80"></div>
+                            <div class="absolute top-16 right-12 w-16 h-4 bg-white opacity-75"></div>
+                        </div>
+
+                        <!-- Canvas del Visualizador Web Audio API real -->
+                        <canvas id="visualizer-canvas" class="z-20 w-full h-1/2 absolute bottom-0 left-0 right-0"></canvas>
+                    </div>
+
+                    <!-- Detalles del estado del visualizador -->
+                    <div class="mt-2 text-[8px] flex justify-between text-[var(--color-purple-dark)]" style="color: var(--color-purple-dark)">
+                        <span>AUDIO REACTIVE: ON</span>
+                        <span id="visualizer-status">CHIP COMPATIBLE</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="panel-player-main" class="w-full lg:w-auto lg:flex-[1.5] flex flex-col gap-4 min-w-[300px]">
+                <div class="bg-[var(--color-pink-light)] pixel-border p-4 flex flex-col gap-4" style="background-color: var(--color-pink-light)">
+                    
+                    <!-- Panel Superior de Estado ("Pixel Chill FM") -->
+                    <div class="bg-white border-4 border-[var(--color-purple-dark)] p-3 text-center flex flex-col items-center justify-center relative min-h-[140px]" style="border-color: var(--color-purple-dark)">
+                        <!-- Disco de Vinilo Giratorio -->
+                        <div class="relative w-20 h-20 mb-2">
+                            <!-- SVG Disco Vinilo con Centro Rosa -->
+                            <svg id="vinyl-record" class="w-full h-full text-[var(--color-purple-dark)]" style="color: var(--color-purple-dark)" viewBox="0 0 100 100" fill="currentColor">
+                                <circle cx="50" cy="50" r="48" />
+                                <circle cx="50" cy="50" r="35" fill="none" stroke="var(--color-lavender)" stroke-width="2" stroke-dasharray="10 5" />
+                                <circle cx="50" cy="50" r="24" fill="none" stroke="var(--color-lavender)" stroke-width="1" />
+                                <circle cx="50" cy="50" r="16" fill="var(--color-lavender)" />
+                                <circle cx="50" cy="50" r="5" fill="var(--color-screen)" />
+                            </svg>
+                            <!-- Aguja de Vinilo -->
+                            <div class="absolute top-0 right-0 origin-top-left transition-transform duration-300" id="vinyl-needle" style="transform: rotate(-15deg);">
+                                <svg class="w-8 h-8" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M0 0 L10 2 L12 10 L14 12" stroke="var(--color-purple-dark)" stroke-width="2" fill="none"/>
+                                    <rect x="12" y="10" width="3" height="3" fill="var(--color-pink-light)" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Título y Artista en Pantalla -->
+                        <div class="w-full overflow-hidden text-center">
+                            <div id="track-title" class="text-[11px] font-bold tracking-wide text-ellipsis overflow-hidden uppercase whitespace-nowrap">DEMO CHIP MELODY</div>
+                            <div id="track-artist" class="text-[9px] text-[var(--color-purple-mid)] mt-1 tracking-wider whitespace-nowrap" style="color: var(--color-purple-mid)">PIXEL CHILL SYNTH</div>
+                        </div>
+                    </div>
+
+                    <!-- Barra de Progreso Interactiva -->
+                    <div class="flex flex-col gap-1">
+                        <input type="range" id="progress-bar" value="0" min="0" max="100" step="0.1">
+                        <div class="flex justify-between text-[9px] font-bold text-[var(--color-purple-mid)]" style="color: var(--color-purple-mid)">
+                            <span id="current-time">00:00</span>
+                            <span id="total-duration">00:00</span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center gap-2">
+                        <!-- Shuffle -->
+                        <button onclick="toggleShuffle()" id="btn-shuffle" class="flex-1 py-2 text-[9px] pixel-border-soft bg-white active:translate-y-0.5 flex justify-center items-center" title="Aleatorio">
+                            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 4L5 7L2 10V8H4L10 2H12L9 5L12 8H10L4 14H2L5 11L2 8V4Z" fill="var(--color-purple-mid)"/></svg>
+                        </button>
+                        
+                        <!-- Anterior -->
+                        <button onclick="prevTrack()" class="flex-1 py-2 text-xs pixel-border-soft bg-white active:translate-y-0.5 flex justify-center items-center">
+                            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2L10 4V12L12 14V2ZM6 2L4 4V12L6 14V2Z" fill="var(--color-purple-mid)"/></svg>
+                        </button>
+                        
+                        <!-- Play/Pause -->
+                        <button onclick="togglePlay()" id="btn-play" class="flex-[1.5] py-3 text-sm pixel-border-soft bg-[var(--color-bg-dark)] hover:bg-[var(--color-pink-mid)] active:translate-y-0.5 flex justify-center items-center" style="background-color: var(--color-bg-dark)">
+                            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 2L12 8L4 14V2Z" fill="var(--color-purple-dark)"/></svg>
+                        </button>
+                        
+                        <!-- Siguiente -->
+                        <button onclick="nextTrack()" class="flex-1 py-2 text-xs pixel-border-soft bg-white active:translate-y-0.5 flex justify-center items-center">
+                            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 2L6 4V12L4 14V2ZM10 2L12 4V12L10 14V2Z" fill="var(--color-purple-mid)"/></svg>
+                        </button>
+
+                        <!-- Repetir -->
+                        <button onclick="toggleRepeat()" id="btn-repeat" class="flex-1 py-2 text-[9px] pixel-border-soft bg-white active:translate-y-0.5 flex justify-center items-center" title="Repetir">
+                            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 8C2 4.68629 4.68629 2 8 2H12L10 0V4L12 6H8C5.79086 6 4 7.79086 4 10H2V8ZM14 8V6H12C10.2091 6 8 7.79086 8 10H10C10 8.89543 10.8954 8 12 8H14Z" fill="var(--color-purple-mid)"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Control de Volumen Retro -->
+                    <div class="flex items-center gap-2 bg-white px-3 py-2 border-2 border-[var(--color-purple-dark)]" style="border-color: var(--color-purple-dark)">
+                        <span class="text-[9px]"><svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 5V11H4L8 15V1L4 5H0ZM10 5V11C11.5 10.5 12 9 12 8C12 7 11.5 5.5 10 5Z" fill="var(--color-purple-mid)"/></svg></span>
+                        <input type="range" id="volume-slider" value="80" min="0" max="100" step="1" class="flex-grow">
+                        <span id="volume-indicator" class="text-[8px] w-6 text-right">80%</span>
+                    </div>
+
+                    <!-- Botón para subir álbumes -->
+                    <div class="mt-1 flex flex-col gap-1">
+                        <label for="album-uploader" class="pixel-btn text-center text-[10px] py-3 cursor-pointer select-none font-bold block bg-[var(--color-lavender)] text-[var(--color-purple-mid)] flex items-center justify-center gap-2" style="background-color: var(--color-lavender); color: var(--color-purple-mid)">
+                            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 0H8L10 2H14V14H2V0ZM4 4V12H12V4H4Z" fill="var(--color-purple-mid)"/></svg>
+                            SUBIR ÁLBUM (CARPETA)
+                        </label>
+                        <!-- Soporte doble: Carpeta completa o selección libre de múltiples archivos -->
+                        <input type="file" id="album-uploader" webkitdirectory directory multiple accept="audio/*,.lrc,.txt" class="hidden">
+                        
+                        <label for="files-uploader" class="text-center text-[8px] py-1 cursor-pointer underline text-[var(--color-purple-dark)] hover:text-[var(--color-purple-dark)] flex items-center justify-center gap-1" style="color: var(--color-purple-dark)">
+                            o selecciona múltiples archivos si estás en celular <svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 0H12V16H4V0ZM6 2H10V4H6V2ZM6 12H10V14H6V12Z" fill="var(--color-purple-dark)"/></svg>
+                        </label>
+                        <input type="file" id="files-uploader" multiple accept="audio/*,.lrc,.txt" class="hidden">
+                    </div>
+
+                </div>
+            </div>
+
+            <div id="panel-lyrics" class="w-full lg:w-auto lg:flex-1 hidden lg:flex flex-col gap-4 min-w-[280px]">
+                <div class="bg-white pixel-border p-3 flex flex-col h-full min-h-[300px]">
+                    <div class="bg-[var(--color-purple-mid)] text-white p-2 text-center text-[9px] tracking-wider mb-2 flex items-center justify-center gap-2" style="background-color: var(--color-purple-mid)">
+                        <svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 0V16H14V4L10 0H2ZM4 2H8V4H4V2ZM4 6H12V8H4V6ZM4 10H10V12H4V10Z" fill="white"/></svg>
+                        LETRAS (KARAOKE)
+                    </div>
+                    
+                    <!-- Caja de letras sincronizada -->
+                    <div id="lyrics-box" class="flex-grow overflow-y-auto bg-[var(--color-lavender)] border-2 border-[var(--color-purple-mid)] p-3 text-center lyrics-text select-none min-h-[220px] max-h-[350px] flex flex-col justify-start gap-4" style="background-color: var(--color-lavender); border-color: var(--color-purple-mid)">
+                        <div class="my-auto text-lg leading-relaxed px-2" style="color: var(--color-lyrics-active); opacity: 0.7;">
+                            Las letras sincronizadas (.lrc) o estáticas (.txt) que tengan el mismo nombre de tus canciones se mostrarán aquí.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="panel-playlist" class="w-full hidden lg:block bg-[var(--color-pink-light)] border-t-4 border-[var(--color-pink-light)] p-4" style="background-color: var(--color-pink-light); border-color: var(--color-pink-light)">
+            <div class="bg-white border-4 border-[var(--color-pink-light)] p-3" style="border-color: var(--color-pink-light)">
+                <div class="flex justify-between items-center mb-3 gap-2">
+                    <span class="text-[10px] font-bold flex items-center gap-2">
+                        <svg class="w-3 h-3" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 2H6V4H2V2ZM8 2H14V4H8V2ZM2 6H6V8H2V6ZM8 6H14V8H8V6ZM2 10H6V12H2V10ZM8 10H14V12H8V10Z" fill="var(--color-purple-mid)"/></svg>
+                        CONTENIDO DEL ÁLBUM:</span>
+                    <span id="songs-counter" class="text-[8px] bg-[var(--color-pink-light)] text-white px-2 py-0.5" style="background-color: var(--color-pink-light)">0 canciones</span>
+                </div>
+                
+                <!-- Lista de canciones -->
+                <div id="playlist-container" class="max-h-[150px] overflow-y-auto flex flex-col gap-1 text-[9px]">
+                    <div class="text-[#8a7093] p-4 text-center border-2 border-dashed border-gray-300">
+                        No hay canciones cargadas. ¡Sube una carpeta o reproduce la demo!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Lógica del reproductor -->
+    <script src="scripts.js" defer></script>
+</body>
+</html>
